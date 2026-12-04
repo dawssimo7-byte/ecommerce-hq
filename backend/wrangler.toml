@@ -1,0 +1,5 @@
+name = "ecommerce-hq-backend"
+main = "src/worker.ts"
+compatibility_date = "2026-12-04"
+
+compatibility_flags = ["nodejs_compat"]
