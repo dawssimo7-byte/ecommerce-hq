@@ -37,6 +37,30 @@
         result.textContent = "فشل الاتصال: " + error.message;
       }
     };
+   document.getElementById("plan").onclick = async () => {
+  const result = document.getElementById("result");
+  result.textContent = "جارٍ اختبار التخطيط...";
+
+  try {
+    const response = await fetch(
+      "https://ecommerce-hq.dawssimo7.workers.dev/api/plan",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: "بحث عن منتج وتسويقه"
+        })
+      }
+    );
+
+    const data = await response.json();
+    result.textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    result.textContent = "فشل الاتصال: " + error.message;
+  }
+}; 
   </script>
 </body>
 </html>
