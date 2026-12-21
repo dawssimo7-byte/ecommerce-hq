@@ -4,77 +4,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24134b">
-<meta name="description" content="E-commerce HQ">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#080516">
+<meta name="description" content="E-commerce HQ - مركز قيادة مشاريع التجارة الإلكترونية">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
 <title>E-commerce HQ</title>
 
 <style>
-
 :root{
---bg:#100b1d;
---panel:#1c1430;
---panel2:#261b3e;
---line:#49376c;
---purple:#9b7bff;
---text:#f6f1ff;
---muted:#b8aacd;
---green:#6fdaa2
+--bg:#080516;
+--panel:#15102b;
+--panel2:#211344;
+--purple:#a855ff;
+--blue:#16bfff;
+--pink:#ed39ff;
+--line:#7040c7;
+--text:#f8f3ff;
+--muted:#b9add5;
+--green:#21e69a;
+--danger:#ff4e91;
 }
 
-*{
-box-sizing:border-box
-}
+*{box-sizing:border-box}
 
 body{
 margin:0;
-background:radial-gradient(ellipse at 50% 0%,#2b1b4c 0%,var(--bg) 60%);
+min-height:100vh;
 color:var(--text);
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-min-height:100vh
+background:
+radial-gradient(ellipse at 50% 5%,#281052 0%,transparent 48%),
+radial-gradient(ellipse at 95% 90%,#071e46 0%,transparent 40%),
+var(--bg);
 }
 
+button,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+
 .app{
-max-width:900px;
+width:100%;
+max-width:950px;
 margin:auto;
-padding:18px 16px 30px
+padding:20px 16px 35px;
 }
 
 .top{
 display:flex;
 align-items:center;
 justify-content:space-between;
-margin-bottom:18px
+gap:12px;
+margin-bottom:24px;
 }
 
 .brand{
-font-weight:800;
-letter-spacing:.3px
+font-size:clamp(18px,4vw,25px);
+font-weight:900;
+letter-spacing:1px;
+text-shadow:0 0 15px #a855ff88;
 }
 
 .brand small{
 display:block;
-color:var(--muted);
 font-size:12px;
 font-weight:500;
-margin-top:3px
+letter-spacing:0;
+color:var(--muted);
+margin-top:4px;
 }
 
-.pill{
-border:1px solid var(--line);
-border-radius:30px;
-padding:7px 11px;
-color:var(--muted);
-font-size:11px
+.top-actions{
+display:flex;
+align-items:center;
+gap:8px;
 }
+
+.pill,.install-btn{
+border:1px solid #7540c9;
+background:linear-gradient(120deg,#251044,#11102c);
+color:#d9caff;
+border-radius:30px;
+padding:9px 13px;
+font-size:11px;
+box-shadow:0 0 14px #8c38ff22;
+}
+
+.install-btn{
+display:none;
+cursor:pointer;
+color:white;
+border-color:#18aaff;
+box-shadow:0 0 15px #168fff55;
+}
+
+.install-btn.visible{display:block}
+
+/* الصفحة الرئيسية */
 
 .diagram{
 position:relative;
-max-width:720px;
-margin:8px auto 0;
-aspect-ratio:1.08/1;
-min-height:480px
+width:100%;
+max-width:760px;
+margin:12px auto 0;
+aspect-ratio:1/1;
+min-height:480px;
 }
 
 .wires{
@@ -82,13 +114,19 @@ position:absolute;
 inset:0;
 width:100%;
 height:100%;
-pointer-events:none
+pointer-events:none;
 }
 
 .wires line{
-stroke:#6c5796;
-stroke-width:1.15;
-opacity:.8
+stroke:url(#wireGradient);
+stroke-width:1.5;
+stroke-dasharray:3 3;
+opacity:.85;
+animation:wireFlow 5s linear infinite;
+}
+
+@keyframes wireFlow{
+to{stroke-dashoffset:-30}
 }
 
 .hub{
@@ -96,312 +134,504 @@ position:absolute;
 left:50%;
 top:50%;
 transform:translate(-50%,-50%);
-width:24%;
-min-width:112px;
-aspect-ratio:1.3/1;
-background:linear-gradient(145deg,#39245e,#211637);
-border:1px solid #9877ed;
-border-radius:17px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-box-shadow:0 0 34px #8b65ff25;
-z-index:2;
-color:var(--text);
-font-family:inherit;
-cursor:pointer
-}
-
-.hub .symbol{
-font-size:29px
-}
-
-.hub b{
-font-size:20px;
-letter-spacing:1px
-}
-
-.hub small{
-font-size:11px;
-color:var(--muted)
-}
-
-.room{
-position:absolute;
-transform:translate(-50%,-50%);
-width:23%;
-min-width:105px;
-min-height:78px;
-background:linear-gradient(145deg,#261b40,#1a132a);
-border:1px solid #66518d;
-border-radius:13px;
-color:var(--text);
+width:27%;
+min-width:125px;
+aspect-ratio:1/1;
+border-radius:50%;
+border:2px solid #bd75ff;
+background:
+radial-gradient(circle at 35% 25%,#6738a8,#170d3c 70%);
+color:white;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:center;
 gap:5px;
 cursor:pointer;
-transition:.16s;
-box-shadow:0 7px 20px #0003;
-font-family:inherit
+z-index:2;
+box-shadow:
+0 0 12px #b34cff,
+0 0 35px #8b35ff99,
+inset 0 0 25px #a855ff55;
+animation:hubGlow 3s ease-in-out infinite;
 }
 
-.room:active{
-transform:translate(-50%,-50%) scale(.96)
+.hub:before,.hub:after{
+content:"";
+position:absolute;
+inset:-12px;
+border:1px solid #9b4dff88;
+border-radius:50%;
+animation:ring 4s linear infinite;
+pointer-events:none;
+}
+
+.hub:after{
+inset:-22px;
+border-color:#12baff55;
+animation-direction:reverse;
+}
+
+@keyframes ring{
+to{transform:rotate(360deg)}
+}
+
+@keyframes hubGlow{
+50%{box-shadow:0 0 25px #b34cff,0 0 55px #8b35ff99,inset 0 0 30px #a855ff77}
+}
+
+.hub .symbol{
+font-size:35px;
+color:#e7c7ff;
+text-shadow:0 0 15px #fff,0 0 25px var(--purple);
+}
+
+.hub b{
+font-size:27px;
+letter-spacing:3px;
+}
+
+.hub small{
+font-size:12px;
+color:#e0d1ff;
+}
+
+.room{
+position:absolute;
+transform:translate(-50%,-50%);
+width:24%;
+min-width:105px;
+min-height:100px;
+padding:10px 5px;
+border:1px solid #8558c8;
+border-radius:19px;
+color:white;
+background:
+linear-gradient(145deg,#27174b,#100d25);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:7px;
+cursor:pointer;
+box-shadow:
+0 0 12px #963cff22,
+inset 0 0 18px #9d59ff15;
+transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 
 .room:hover{
-border-color:var(--purple);
-background:#30214e
+transform:translate(-50%,-50%) scale(1.05);
+border-color:#16bfff;
+box-shadow:0 0 22px #a855ff77,0 0 12px #16bfff55;
+}
+
+.room:active{
+transform:translate(-50%,-50%) scale(.96);
 }
 
 .room .ico{
-font-size:22px
+font-size:29px;
+color:#d6aaff;
+text-shadow:0 0 12px #b34cff;
 }
 
-.room b{
-font-size:14px
-}
-
+.room b{font-size:15px}
 .room small{
 font-size:10px;
-color:var(--muted)
+color:var(--muted);
+text-align:center;
 }
 
-.r-search{left:18%;top:22%}
-.r-marketing{left:50%;top:21%}
-.r-analysis{left:82%;top:22%}
-.r-video{left:14%;top:50%}
-.r-suppliers{left:86%;top:50%}
-.r-budget{left:21%;top:80%}
-.r-store{left:50%;top:81%}
-.r-support{left:79%;top:80%}
+.r-search{left:17%;top:21%}
+.r-marketing{left:50%;top:18%}
+.r-analysis{left:83%;top:21%}
+.r-video{left:13%;top:50%}
+.r-suppliers{left:87%;top:50%}
+.r-budget{left:19%;top:80%}
+.r-store{left:50%;top:83%}
+.r-support{left:81%;top:80%}
 
 .foot{
 display:flex;
 justify-content:center;
-gap:8px;
+align-items:center;
 flex-wrap:wrap;
-margin:8px auto;
+gap:10px;
+margin:22px auto 10px;
 color:var(--muted);
-font-size:11px
+font-size:12px;
 }
 
 .status{
 display:flex;
 align-items:center;
-gap:6px
+gap:8px;
 }
 
 .dot{
-width:7px;
-height:7px;
+width:9px;
+height:9px;
+border-radius:50%;
 background:var(--green);
-border-radius:50%
+box-shadow:0 0 12px var(--green);
 }
+
+/* شاشة المحادثة */
 
 .view{
 display:none;
-max-width:720px;
-margin:12px auto
+max-width:760px;
+margin:15px auto;
 }
 
-.view.active{
-display:block
-}
-
-.home.hidden{
-display:none
-}
+.view.active{display:block}
+.home.hidden{display:none}
 
 .roomhead{
 display:flex;
 align-items:center;
-gap:12px;
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:15px;
-padding:12px;
-margin-bottom:12px
+gap:13px;
+padding:14px;
+margin-bottom:14px;
+border:1px solid #7444bd;
+border-radius:18px;
+background:linear-gradient(120deg,#21113e,#11102a);
+box-shadow:0 0 20px #8e3dff33;
 }
 
 .back{
-border:1px solid var(--line);
-background:var(--panel2);
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+min-height:46px;
+padding:0 15px;
+border:1px solid #a45cff;
+border-radius:13px;
 color:white;
-border-radius:10px;
-padding:9px 12px;
-cursor:pointer
+background:linear-gradient(135deg,#44206d,#15102e);
+box-shadow:0 0 13px #a855ff55;
+cursor:pointer;
+transition:.2s;
+white-space:nowrap;
 }
 
+.back:active{transform:scale(.95)}
+
+.back .arrow{font-size:21px}
+
 .roomtitle{
-font-weight:800
+font-weight:800;
+font-size:16px;
 }
 
 .roomdesc{
 color:var(--muted);
-font-size:12px
+font-size:11px;
+margin-top:4px;
 }
 
 .messages{
-background:#171025;
-border:1px solid #33264a;
-border-radius:15px;
-min-height:340px;
-height:min(55vh,560px);
-overflow:auto;
-padding:14px;
+height:min(57vh,600px);
+min-height:300px;
+overflow-y:auto;
+padding:16px;
 display:flex;
 flex-direction:column;
-gap:10px
+gap:13px;
+border:1px solid #57388b;
+border-radius:20px;
+background:
+radial-gradient(ellipse at 50% 0%,#27134355,transparent 65%),
+#0d0a1c;
+box-shadow:inset 0 0 25px #6d35aa15;
+scroll-behavior:smooth;
+}
+
+.messages::-webkit-scrollbar{width:5px}
+.messages::-webkit-scrollbar-thumb{
+background:#7541b9;
+border-radius:10px;
 }
 
 .empty{
 margin:auto;
+max-width:280px;
 text-align:center;
 color:var(--muted);
 font-size:13px;
-max-width:260px;
-line-height:1.8
+line-height:2;
 }
 
 .bubble{
 max-width:88%;
-padding:10px 13px;
-border-radius:13px;
+padding:12px 15px;
+border-radius:16px;
 white-space:pre-wrap;
-line-height:1.65;
+line-height:1.8;
 font-size:14px;
-overflow-wrap:anywhere
+overflow-wrap:anywhere;
 }
 
 .user{
 align-self:flex-start;
-background:#39265d;
-border:1px solid #634b91
+background:linear-gradient(135deg,#39206b,#21153e);
+border:1px solid #9258dc;
+border-bottom-left-radius:4px;
+box-shadow:0 0 12px #893eff22;
 }
 
 .assistant{
 align-self:flex-end;
-background:#211a30;
-border:1px solid #49376c
+background:linear-gradient(135deg,#122343,#17102e);
+border:1px solid #278bd2;
+border-bottom-right-radius:4px;
+box-shadow:0 0 13px #168fff22;
 }
+
+/* منطقة الكتابة */
 
 .composer{
 display:flex;
-gap:8px;
-margin-top:10px
+align-items:stretch;
+gap:10px;
+margin-top:13px;
+padding:8px;
+border:1px solid #7045b4;
+border-radius:18px;
+background:linear-gradient(120deg,#17102e,#100d23);
+box-shadow:0 0 17px #8e3dff22;
 }
 
 .composer textarea{
 flex:1;
+width:100%;
+min-width:0;
 resize:vertical;
 min-height:48px;
-max-height:130px;
-background:#1b1429;
-border:1px solid var(--line);
-border-radius:12px;
-color:white;
+max-height:140px;
 padding:12px;
-font:inherit
+border:1px solid #49316f;
+border-radius:12px;
+outline:none;
+color:white;
+background:#0c091a;
+font-size:14px;
+line-height:1.6;
+}
+
+.composer textarea:focus{
+border-color:#a855ff;
+box-shadow:0 0 12px #a855ff44;
 }
 
 .send{
-background:#7955d6;
+min-width:58px;
+min-height:48px;
+padding:0 16px;
+border:1px solid #c68aff;
+border-radius:14px;
 color:white;
-border:0;
-border-radius:12px;
-padding:0 18px;
-font-weight:700;
-cursor:pointer
+font-weight:800;
+background:linear-gradient(135deg,#a12dff,#315de9);
+box-shadow:0 0 15px #9d40ff77, inset 0 0 10px #ffffff22;
+cursor:pointer;
+transition:.2s;
 }
 
-.note{
-color:#9d91ae;
-font-size:11px;
-text-align:center;
-margin:10px 0
+.send span{
+font-size:22px;
+}
+
+.send:active{transform:scale(.94)}
+
+.send:disabled{
+opacity:.4;
+filter:grayscale(.7);
+cursor:not-allowed;
+box-shadow:none;
 }
 
 .tools{
 display:flex;
-justify-content:space-between;
 align-items:center;
-margin:12px 2px
+justify-content:space-between;
+gap:10px;
+margin:13px 2px;
+flex-wrap:wrap;
 }
 
-.tools button{
-background:transparent;
-color:var(--muted);
-border:0;
+.clear{
+display:flex;
+align-items:center;
+gap:7px;
+padding:10px 13px;
+border:1px solid #9a3d78;
+border-radius:12px;
+background:linear-gradient(120deg,#35142f,#1a1028);
+color:#ffb8d8;
+font-size:12px;
 cursor:pointer;
-font:inherit;
-font-size:12px
+transition:.2s;
+}
+
+.clear:active{transform:scale(.96)}
+
+.note{
+color:#a99cbe;
+font-size:11px;
+text-align:center;
 }
 
 .toast{
 position:fixed;
-bottom:18px;
+bottom:25px;
 left:50%;
 transform:translateX(-50%);
-background:#30214e;
-border:1px solid var(--line);
-padding:10px 15px;
-border-radius:30px;
-font-size:12px;
-display:none;
-z-index:10;
+z-index:50;
 max-width:90%;
-text-align:center
+padding:12px 18px;
+border:1px solid #a855ff;
+border-radius:30px;
+background:#1d1238;
+color:white;
+font-size:12px;
+text-align:center;
+box-shadow:0 0 20px #963cff77;
+display:none;
+}
+
+/* شاشة التأكيد */
+
+.confirm-overlay{
+position:fixed;
+inset:0;
+z-index:100;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:#05030dcc;
+backdrop-filter:blur(8px);
+}
+
+.confirm-overlay.active{display:flex}
+
+.confirm-box{
+width:100%;
+max-width:340px;
+padding:23px;
+border:1px solid #a855ff;
+border-radius:20px;
+background:linear-gradient(145deg,#251344,#100b22);
+box-shadow:0 0 35px #8b35ff55;
+text-align:center;
+}
+
+.confirm-box h3{margin:0 0 10px}
+.confirm-box p{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+
+.confirm-actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.confirm-actions button{
+flex:1;
+padding:12px;
+border-radius:12px;
+cursor:pointer;
+}
+
+.cancel-btn{
+border:1px solid #68527e;
+color:white;
+background:#211832;
+}
+
+.delete-btn{
+border:1px solid #ff609e;
+color:white;
+background:linear-gradient(135deg,#a91c62,#54163e);
 }
 
 @media(max-width:520px){
 
-.app{
-padding:14px 10px
-}
+.app{padding:17px 10px 28px}
+
+.top{margin-bottom:12px}
+
+.pill{font-size:10px;padding:8px}
 
 .diagram{
-min-height:420px;
-aspect-ratio:.92/1
+min-height:430px;
+aspect-ratio:.94/1;
 }
 
 .room{
-min-width:86px;
 width:25%;
-min-height:70px
+min-width:0;
+min-height:88px;
+padding:7px 3px;
+border-radius:15px;
 }
 
-.room b{
-font-size:12px
-}
-
-.room small{
-font-size:9px
-}
+.room .ico{font-size:24px}
+.room b{font-size:13px}
+.room small{font-size:9px}
 
 .hub{
-min-width:100px
+width:29%;
+min-width:108px;
 }
 
-.r-search{left:18%;top:20%}
-.r-marketing{top:17%}
-.r-analysis{left:82%;top:20%}
+.hub .symbol{font-size:30px}
+.hub b{font-size:24px}
+
+.r-search{left:17%;top:21%}
+.r-marketing{left:50%;top:18%}
+.r-analysis{left:83%;top:21%}
 .r-video{left:13%;top:50%}
 .r-suppliers{left:87%;top:50%}
-.r-budget{left:20%;top:81%}
-.r-store{top:84%}
-.r-support{left:80%;top:81%}
+.r-budget{left:19%;top:80%}
+.r-store{left:50%;top:83%}
+.r-support{left:81%;top:80%}
+
+.foot{font-size:10px;margin-top:15px}
+
+.roomhead{padding:10px;gap:9px}
+.back{padding:0 10px;font-size:12px}
+.roomtitle{font-size:14px}
 
 .messages{
-height:58vh;
-min-height:280px
+height:55vh;
+min-height:280px;
+padding:12px;
 }
 
+.bubble{font-size:13px}
+
+.send{
+min-width:52px;
+padding:0 12px;
 }
 
+.note{font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
+}
 </style>
 </head>
 
@@ -413,10 +643,15 @@ min-height:280px
 
 <div class="brand">
 E-COMMERCE HQ
-<small>مركز قيادة مشروعك</small>
+<small>مركز قيادة مشاريعك</small>
 </div>
 
-<span class="pill">نسخة أولية · دون API مدفوع</span>
+<div class="top-actions">
+<span class="pill">AI COMMAND CENTER</span>
+<button class="install-btn" id="installApp" type="button">
+تثبيت التطبيق
+</button>
+</div>
 
 </header>
 
@@ -425,24 +660,27 @@ E-COMMERCE HQ
 <div class="diagram" aria-label="مركز GPT وثماني غرف">
 
 <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wireGradient">
+<stop offset="0%" stop-color="#a855ff"/>
+<stop offset="100%" stop-color="#16bfff"/>
+</linearGradient>
+</defs>
 
-<line x1="50" y1="50" x2="18" y2="22"/>
-<line x1="50" y1="50" x2="50" y2="21"/>
-<line x1="50" y1="50" x2="82" y2="22"/>
-<line x1="50" y1="50" x2="14" y2="50"/>
-<line x1="50" y1="50" x2="86" y2="50"/>
-<line x1="50" y1="50" x2="21" y2="80"/>
-<line x1="50" y1="50" x2="50" y2="81"/>
-<line x1="50" y1="50" x2="79" y2="80"/>
-
+<line x1="50" y1="50" x2="17" y2="21"/>
+<line x1="50" y1="50" x2="50" y2="18"/>
+<line x1="50" y1="50" x2="83" y2="21"/>
+<line x1="50" y1="50" x2="13" y2="50"/>
+<line x1="50" y1="50" x2="87" y2="50"/>
+<line x1="50" y1="50" x2="19" y2="80"/>
+<line x1="50" y1="50" x2="50" y2="83"/>
+<line x1="50" y1="50" x2="81" y2="80"/>
 </svg>
 
 <button class="hub" type="button" data-room="manager">
-
 <span class="symbol">✺</span>
 <b>GPT</b>
 <small>المدير المركزي</small>
-
 </button>
 
 <button class="room r-search" data-room="search">
@@ -496,17 +734,14 @@ E-COMMERCE HQ
 </div>
 
 <div class="foot">
-
 <span class="status">
 <i class="dot"></i>
 الواجهة المحلية جاهزة
 </span>
-
 <span>•</span>
 <span>٨ غرف مستقلة</span>
 <span>•</span>
 <span>الحفظ على هذا الجهاز</span>
-
 </div>
 
 </section>
@@ -515,7 +750,10 @@ E-COMMERCE HQ
 
 <div class="roomhead">
 
-<button class="back" id="back">← الرئيسية</button>
+<button class="back" id="back" type="button">
+<span class="arrow">⌂</span>
+الرئيسية
+</button>
 
 <div>
 <div class="roomtitle" id="roomTitle">الغرفة</div>
@@ -525,13 +763,11 @@ E-COMMERCE HQ
 </div>
 
 <div class="messages" id="messages">
-
 <div class="empty">
 هذه مساحة المحادثة الخاصة بهذه الغرفة.
 <br>
 ستبقى رسائلك محفوظة على هذا الجهاز.
 </div>
-
 </div>
 
 <div class="composer">
@@ -539,18 +775,24 @@ E-COMMERCE HQ
 <textarea
 id="input"
 placeholder="اكتب ملاحظتك أو المهمة..."
-rows="1"></textarea>
+rows="1"
+></textarea>
 
-<button class="send" id="send">إرسال</button>
+<button class="send" id="send" type="button" disabled aria-label="إرسال">
+<span>➤</span>
+</button>
 
 </div>
 
 <div class="tools">
 
-<button id="clear">مسح سجل هذه الغرفة</button>
+<button class="clear" id="clear" type="button">
+<span>⌫</span>
+مسح سجل هذه الغرفة
+</button>
 
 <span class="note">
-نسخة أولية: لا يوجد اتصال فعلي بـ GPT بعد.
+نسخة أولية · لا يوجد اتصال فعلي بـ GPT بعد
 </span>
 
 </div>
@@ -559,38 +801,37 @@ rows="1"></textarea>
 
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+<div class="confirm-box">
+<h3>مسح سجل المحادثة؟</h3>
+<p>سيتم حذف رسائل هذه الغرفة من هذا الجهاز. لا يمكن التراجع عن هذه العملية.</p>
+<div class="confirm-actions">
+<button class="cancel-btn" id="cancelClear" type="button">إلغاء</button>
+<button class="delete-btn" id="confirmClear" type="button">مسح السجل</button>
+</div>
+</div>
+</div>
 
 <script>
 
 /* تعريف الغرف */
 
 const rooms={
-
 manager:['المدير المركزي GPT','المركز الرئيسي لإدارة وتنسيق غرف المشروع'],
-
 search:['غرفة البحث','البحث عن المنتجات والأسواق والمنافسين'],
-
 marketing:['غرفة التسويق','الجمهور والاستراتيجية والإعلانات'],
-
 analysis:['غرفة التحليل','تحليل البيانات ومؤشرات الأداء'],
-
 video:['غرفة الفيديو','الفيديوهات والمحتوى الإبداعي'],
-
 suppliers:['غرفة الموردين','الموردون وCJ والأسعار والشحن'],
-
 budget:['غرفة الميزانية','التكاليف والأرباح وإدارة المخاطر'],
-
 store:['غرفة المتجر','Shopify والصفحات والعمليات'],
-
 support:['غرفة الردود','خدمة العملاء والرسائل والاسترجاع']
-
 };
 
 let current=null;
-
 const $=id=>document.getElementById(id);
-
 
 /* مفاتيح التخزين */
 
@@ -598,106 +839,69 @@ function key(){
 return 'ehq-chat-'+current;
 }
 
+/* الإشعارات */
 
-/* إشعارات التطبيق */
+let toastTimer;
 
 function showToast(t){
-
 $('toast').textContent=t;
 $('toast').style.display='block';
-
-setTimeout(()=>{
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{
 $('toast').style.display='none';
 },3000);
-
 }
 
-
-/* قراءة الرسائل بأمان */
+/* قراءة الرسائل */
 
 function getMessages(room){
-
 try{
-
-return JSON.parse(
-localStorage.getItem('ehq-chat-'+room)||'[]'
-);
-
+return JSON.parse(localStorage.getItem('ehq-chat-'+room)||'[]');
 }catch(e){
-
 return [];
-
 }
-
 }
-
 
 /* حفظ الرسائل */
 
 function saveMessages(room,data){
-
-localStorage.setItem(
-'ehq-chat-'+room,
-JSON.stringify(data)
-);
-
+localStorage.setItem('ehq-chat-'+room,JSON.stringify(data));
 }
-
 
 /* إضافة رسالة */
 
 function addMessage(room,role,text){
-
 const data=getMessages(room);
-
-data.push({
-role:role,
-text:text,
-at:Date.now()
-});
-
+data.push({role,text,at:Date.now()});
 saveMessages(room,data);
-
 }
-
 
 /* عرض الرسائل */
 
 function render(){
 
 const data=getMessages(current);
-
 $('messages').innerHTML='';
 
 if(!data.length){
-
 $('messages').innerHTML=
 '<div class="empty">هذه مساحة المحادثة الخاصة بهذه الغرفة.<br>ستبقى رسائلك محفوظة على هذا الجهاز.</div>';
-
 return;
-
 }
 
 for(const m of data){
-
 const el=document.createElement('div');
-
 el.className='bubble '+m.role;
 el.textContent=m.text;
-
 $('messages').appendChild(el);
-
 }
 
 $('messages').scrollTop=$('messages').scrollHeight;
-
 }
-
 
 /* توحيد الحروف العربية */
 
 function normalizeText(text){
-
 return text
 .toLowerCase()
 .replace(/[أإآ]/g,'ا')
@@ -705,92 +909,57 @@ return text
 .replace(/ى/g,'ي')
 .replace(/ـ/g,'')
 .replace(/[\u064B-\u065F]/g,'');
-
 }
 
-
-/* اكتشاف الغرف المناسبة */
+/* اكتشاف الغرف */
 
 function detectRooms(text){
 
 const t=normalizeText(text);
-
 const targets=[];
 
 const rules=[
-
 ['video',/فيديو|سيناريو|مونتاج|محتوي ابداعي|مقطع|تصوير/],
-
 ['budget',/ميزانيه|تكلفه|تكاليف|ربح|ارباح|مصروفات|ميزانيه اعلانيه/],
-
 ['store',/متجر|shopify|صفحه|صفحات|اعدادات المتجر|المنتجات في المتجر/],
-
 ['suppliers',/مورد|cj|شحن|سعر|اسعار|توفر|مخزون|توصيل/],
-
 ['support',/عميل|رد|استرجاع|دعم|زبون|شكوي|استرداد/],
-
 ['analysis',/تحليل|بيانات|ارقام|اداء|مبيعات|مؤشرات/],
-
 ['search',/منتج|منتجات|سوق|منافس|بحث|فرصه|فرص/],
-
 ['marketing',/اعلان|اعلاني|تسويق|جمهور|حمله|استهداف|ترويجي/]
-
 ];
 
 for(const [room,pattern] of rules){
-
-if(pattern.test(t)){
-targets.push(room);
-}
-
+if(pattern.test(t))targets.push(room);
 }
 
 return targets;
-
 }
 
-
-/* تقسيم الطلب إلى مهام */
+/* تقسيم الطلب */
 
 function splitTasks(text){
-
 return text
 .split(/[\n.!؟؛]+|\s+ثم\s+/)
 .map(part=>part.trim())
 .filter(part=>part.length>2);
-
 }
-
 
 /* المدير المركزي */
 
 function processManagerTask(text){
 
 const parts=splitTasks(text);
-
 const tasks={};
 
-/* تحليل كل جزء */
-
 for(const part of parts){
-
 const targets=detectRooms(part);
 
 for(const target of targets){
-
-if(!tasks[target]){
-tasks[target]=[];
+if(!tasks[target])tasks[target]=[];
+if(!tasks[target].includes(part))tasks[target].push(part);
 }
-
-if(!tasks[target].includes(part)){
-tasks[target].push(part);
 }
-
-}
-
-}
-
-/* التحقق من وجود مهام */
 
 const targets=Object.keys(tasks);
 
@@ -803,15 +972,10 @@ addMessage(
 );
 
 render();
-
 return;
-
 }
 
-/* توزيع المهام */
-
 for(const target of targets){
-
 const taskText=tasks[target].join('\n');
 
 addMessage(
@@ -819,15 +983,11 @@ target,
 'user',
 'مهمة محالة من المدير المركزي:\n'+taskText
 );
-
 }
-
-/* إنشاء تقرير التوجيه */
 
 let report='تم تحليل طلبك وتوزيع المهام:\n\n';
 
 for(const target of targets){
-
 report+='• '+rooms[target][0]+'\n';
 
 for(const task of tasks[target]){
@@ -835,27 +995,17 @@ report+='  - '+task+'\n';
 }
 
 report+='\n';
-
 }
 
 report+='عدد الغرف المستهدفة: '+targets.length;
 
-addMessage(
-'manager',
-'assistant',
-report
-);
-
+addMessage('manager','assistant',report);
 render();
 
 showToast('تم توزيع المهام على '+targets.length+' غرفة');
 
-/* فتح أول غرفة مستهدفة */
-
 openRoom(targets[0]);
-
 }
-
 
 /* فتح الغرف */
 
@@ -866,17 +1016,16 @@ if(!rooms[id])return;
 current=id;
 
 $('home').classList.add('hidden');
-
 $('roomView').classList.add('active');
 
 $('roomTitle').textContent=rooms[id][0];
-
 $('roomDesc').textContent=rooms[id][1];
 
+$('input').value='';
+updateSendButton();
+
 render();
-
 }
-
 
 /* العودة للرئيسية */
 
@@ -885,77 +1034,61 @@ function home(){
 current=null;
 
 $('roomView').classList.remove('active');
-
 $('home').classList.remove('hidden');
-
 }
 
-
-/* ربط أزرار الغرف */
+/* أزرار الغرف */
 
 document.querySelectorAll('[data-room]').forEach(b=>{
-
 b.addEventListener('click',()=>{
-
 openRoom(b.dataset.room);
-
+});
 });
 
-});
-
+/* زر الرجوع */
 
 $('back').onclick=home;
 
+/* حالة زر الإرسال */
+
+function updateSendButton(){
+$('send').disabled=!$('input').value.trim();
+}
+
+$('input').addEventListener('input',updateSendButton);
 
 /* إرسال الرسائل */
 
-$('send').onclick=()=>{
+function sendMessage(){
 
 const text=$('input').value.trim();
 
-if(!text)return;
-
-if(!current)return;
-
-/* حفظ رسالة المستخدم */
+if(!text||!current)return;
 
 addMessage(current,'user',text);
 
 $('input').value='';
-
-/* المدير المركزي */
+updateSendButton();
 
 if(current==='manager'){
-
 processManagerTask(text);
-
 return;
-
 }
 
-/* الغرف الأخرى */
-
 render();
-
 showToast('تم حفظ الرسالة في سجل هذه الغرفة');
+}
 
-};
-
+$('send').onclick=sendMessage;
 
 /* الإرسال بزر Enter */
 
 $('input').addEventListener('keydown',e=>{
-
 if(e.key==='Enter'&&!e.shiftKey){
-
 e.preventDefault();
-
-$('send').click();
-
+sendMessage();
 }
-
 });
-
 
 /* مسح سجل الغرفة */
 
@@ -963,34 +1096,41 @@ $('clear').onclick=()=>{
 
 if(!current)return;
 
-if(confirm('هل تريد مسح سجل هذه الغرفة من هذا الجهاز؟')){
+$('confirmOverlay').classList.add('active');
+};
+
+$('cancelClear').onclick=()=>{
+$('confirmOverlay').classList.remove('active');
+};
+
+$('confirmClear').onclick=()=>{
+
+if(!current)return;
 
 localStorage.removeItem(key());
 
+$('confirmOverlay').classList.remove('active');
+
 render();
-
 showToast('تم مسح سجل الغرفة');
-
-}
-
 };
 
-
-/* تسجيل التطبيق كـ PWA */
-
-if('serviceWorker'in navigator){
-
-window.addEventListener('load',()=>{
-
-navigator.serviceWorker
-.register('./sw.js')
-.catch(()=>{});
-
+$('confirmOverlay').addEventListener('click',e=>{
+if(e.target===$('confirmOverlay')){
+$('confirmOverlay').classList.remove('active');
+}
 });
 
-}
+/* تسجيل PWA وتحديث Service Worker */
 
-</script>
+let deferredInstallPrompt=null;
 
-</body>
-</html>
+const installButton=$('installApp');
+
+if('serviceWorker' in navigator){
+
+window.addEventListener('load',async()=>{
+
+try{
+
+const registration=await navigator.serviceWorker.regi
