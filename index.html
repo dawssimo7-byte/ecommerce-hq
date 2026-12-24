@@ -1133,4 +1133,78 @@ window.addEventListener('load',async()=>{
 
 try{
 
-const registration=await navigator.serviceWorker.regi
+const registration=await navigator.serviceWorker.register('./sw.js');
+
+await registration.update();
+
+}catch(error){
+
+console.error('Service Worker Error:',error);
+showToast('تعذر تحديث التطبيق');
+
+}
+
+});
+
+}
+
+/* إظهار زر تثبيت التطبيق */
+
+window.addEventListener('beforeinstallprompt',event=>{
+
+event.preventDefault();
+
+deferredInstallPrompt=event;
+
+installButton.classList.add('visible');
+
+});
+
+/* تنفيذ التثبيت */
+
+installButton.addEventListener('click',async()=>{
+
+if(!deferredInstallPrompt){
+
+showToast('التطبيق مثبت أو التثبيت غير متاح حالياً');
+
+return;
+
+}
+
+deferredInstallPrompt.prompt();
+
+const result=await deferredInstallPrompt.userChoice;
+
+if(result.outcome==='accepted'){
+
+showToast('تم قبول تثبيت التطبيق');
+
+}else{
+
+showToast('تم إلغاء التثبيت');
+
+}
+
+deferredInstallPrompt=null;
+
+installButton.classList.remove('visible');
+
+});
+
+/* تأكيد اكتمال التثبيت */
+
+window.addEventListener('appinstalled',()=>{
+
+installButton.classList.remove('visible');
+
+deferredInstallPrompt=null;
+
+showToast('تم تثبيت E-commerce HQ بنجاح');
+
+});
+
+</script>
+
+</body>
+</html>
